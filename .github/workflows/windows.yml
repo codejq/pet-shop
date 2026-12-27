@@ -72,7 +72,7 @@ jobs:
         run: |
           $app = Join-Path $env:LOCALAPPDATA 'Programs\Quantum Pet Shop'
           $data = Join-Path $env:APPDATA 'QuantumPetShop'
-          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{8F5D54E1-A8AF-4DFF-8EB1-D3A3F64CF159}_is1'
+          $key = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{1B6293F8-9F23-4D56-8916-84458972916A}_is1'
           function Install($exe) { Start-Process -FilePath $exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART' -Wait }
           function Snapshot { Get-ChildItem $data -File | ForEach-Object { "$($_.Name)=$((Get-FileHash $_.FullName).Hash)" } | Sort-Object }
 
