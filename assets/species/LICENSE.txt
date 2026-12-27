@@ -1,0 +1,3 @@
+These pictures are drawn from the Noto Color Emoji font by Google,
+licensed under the SIL Open Font License 1.1 (https://openfontlicense.org)
+and the Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0).

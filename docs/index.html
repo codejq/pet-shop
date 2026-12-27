@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Pet Shop: free pet shop, grooming, vet and boarding software that works offline</title>
+<meta name="description" content="Quantum Pet Shop is free management software for pet shops, grooming salons, vet clinics and pet hotels on Android and Windows: pet files with microchip, photos and passports, vaccinations and reminders, grooming and vet visits with prescriptions, boarding with kennels and daily logs, health, travel and ownership certificates, point of sale with stock, WhatsApp, SMS and email, ZATCA e-invoicing and reports, in Arabic and English.">
+<meta property="og:title" content="Quantum Pet Shop: free offline pet shop management">
+<meta property="og:description" content="Pets, microchips and passports, vaccines, grooming, vet visits, boarding and certificates, with a point of sale, on Android and Windows. Arabic and English, ZATCA ready.">
+<meta property="og:image" content="https://codejq.github.io/pet-shop/icon.png">
+<meta name="theme-color" content="#00796B">
+<link rel="icon" href="favicon.png">
+<style>
+  :root { --blue: #00796B; --blue2: #26A69A; --deep: #0B3B36; --ink: #14202e; --muted: #5d6b80; --bg: #f1f8f7; --line: #e1e7f0; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, "Noto Sans Arabic", sans-serif; color: var(--ink); background: #fff; line-height: 1.65; }
+  [dir=rtl] body { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif; }
+  a { color: var(--blue); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+  /* Top bar: stays on top while scrolling */
+  nav.bar { position: sticky; top: 0; z-index: 20; background: rgba(11,59,54,.94); backdrop-filter: blur(8px); color: #fff; }
+  nav.bar .wrap { display: flex; align-items: center; gap: 12px; height: 62px; }
+  nav.bar img { width: 36px; height: 36px; border-radius: 10px; }
+  nav.bar b { font-size: 18px; flex: 1; white-space: nowrap; }
+  nav.bar a { color: #fff; text-decoration: none; opacity: .88; font-size: 15px; }
+  nav.bar a:hover { opacity: 1; }
+  .links { display: flex; gap: 20px; }
+  .lang { font: inherit; font-size: 14px; color: #fff; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 5px 14px; cursor: pointer; }
+  .lang:hover { background: rgba(255,255,255,.26); }
+
+  header.hero { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,.16) 0 70px, transparent 71px), radial-gradient(circle at 88% 12%, rgba(255,255,255,.12) 0 40px, transparent 41px), radial-gradient(circle at 70% 88%, rgba(255,255,255,.1) 0 90px, transparent 91px), linear-gradient(160deg, var(--deep), var(--blue) 50%, var(--blue2)); color: #fff; padding: 56px 0 78px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+  .pill { display: inline-block; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 14px; font-size: 14px; margin-bottom: 16px; }
+  h1 { font-size: 46px; line-height: 1.18; margin: 0 0 16px; }
+  .lead { font-size: 19px; opacity: .93; margin: 0 0 26px; }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 12px; background: #fff; color: var(--blue); font-weight: 600; text-decoration: none; transition: transform .15s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn.ghost { background: rgba(255,255,255,.16); color: #fff; border: 1px solid rgba(255,255,255,.35); }
+  .btn.solid { background: var(--blue); color: #fff; }
+  .btn.line { background: #fff; color: var(--blue); border: 1px solid var(--line); }
+  .hero-shot { border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.35); width: 100%; display: block; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: 15px; opacity: .92; padding: 0; list-style: none; }
+  .facts li::before { content: "✓"; margin-inline-end: 7px; font-weight: 700; }
+
+  section { padding: 68px 0; scroll-margin-top: 60px; }
+  section.alt { background: var(--bg); }
+  h2 { font-size: 32px; margin: 0 0 10px; line-height: 1.3; }
+  .sub { color: var(--muted); font-size: 17px; margin: 0 0 32px; max-width: 780px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+  .feature { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 20px; transition: box-shadow .2s, transform .2s; }
+  .feature:hover { box-shadow: 0 10px 28px rgba(20,32,46,.08); transform: translateY(-2px); }
+  .feature i { display: block; width: 42px; height: 42px; border-radius: 50%; margin-bottom: 12px; }
+  .feature h3 { margin: 0 0 6px; font-size: 17px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px; }
+  .gallery figure, .phones figure { margin: 0; }
+  .gallery figure { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .gallery img { width: 100%; display: block; }
+  .gallery figcaption { padding: 10px 14px; font-size: 14px; color: var(--muted); }
+  .prints { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  .phones { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 18px; }
+  .phones figure { text-align: center; }
+  .phones img { width: 100%; border-radius: 22px; border: 6px solid #1b2430; display: block; }
+  .phones figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
+  a.zoom { display: block; cursor: zoom-in; position: relative; }
+  a.zoom::after { content: "⤢"; position: absolute; top: 10px; inset-inline-end: 10px; width: 32px; height: 32px; border-radius: 50%; background: rgba(15,27,43,.6); color: #fff;
+                  display: flex; align-items: center; justify-content: center; font-size: 17px; opacity: 0; transition: opacity .2s; }
+  a.zoom:hover::after, a.zoom:focus-visible::after { opacity: 1; }
+
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; padding: 0; list-style: none; }
+  .steps li { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px; padding-inline-start: 60px; position: relative; }
+  .steps li::before { counter-increment: s; content: counter(s); position: absolute; inset-inline-start: 18px; top: 18px; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--blue); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; }
+  .tabs { display: flex; gap: 8px; margin: 0 0 20px; }
+  .tabs button { font: inherit; padding: 8px 16px; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; }
+  .tabs button.on { background: var(--blue); color: #fff; border-color: var(--blue); }
+  code { direction: ltr; unicode-bidi: isolate; background: #e0f2f1; padding: 1px 6px; border-radius: 6px; }
+
+  .dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .dl a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 20px; text-decoration: none; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .dl a:hover { border-color: var(--blue); box-shadow: 0 10px 28px rgba(0,121,107,.14); }
+  .dl b { display: block; font-size: 17px; color: var(--blue); margin-bottom: 4px; }
+  .dl span { color: var(--muted); font-size: 15px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 16px; }
+
+  details { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 18px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 600; padding: 12px 0; }
+  details p { margin: 0 0 14px; color: var(--muted); }
+
+  .qb { background: linear-gradient(135deg, #03045E, var(--deep) 55%, var(--blue)); color: #fff; }
+  .qb .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; align-items: center; }
+  .qb h2 { color: #fff; }
+  .qb .sub { color: #caf0f8; }
+  .qb ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .qb li { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 14px; padding: 14px 16px; font-weight: 600; }
+  .qb li small { display: block; font-weight: 400; color: #ade8f4; font-size: 14px; margin-top: 2px; }
+  .qb .tag { display: inline-block; background: #F2B544; color: #1b2430; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 12px; margin-bottom: 14px; }
+  @media (max-width: 860px) { .qb .wrap { grid-template-columns: 1fr; } .qb ul { grid-template-columns: 1fr; } }
+  footer { background: #072b27; color: #b8c4d6; padding: 36px 0; font-size: 15px; }
+  footer a { color: #fff; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-content: space-between; }
+
+  /* Image viewer */
+  .lb { position: fixed; inset: 0; z-index: 100; background: rgba(8,14,22,.94); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 56px 64px 20px; }
+  .lb.open { display: flex; }
+  .lb img { max-width: 100%; max-height: calc(100vh - 130px); border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.5); background: #fff; opacity: 0; transition: opacity .2s; }
+  .lb img.ready { opacity: 1; }
+  .lb .cap { color: #e6edf6; margin-top: 14px; font-size: 15px; text-align: center; }
+  .lb .count { color: #93a3b8; font-size: 13px; margin-inline-start: 10px; }
+  .lb button { position: absolute; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; border-radius: 50%; width: 46px; height: 46px; font-size: 22px; line-height: 1; }
+  .lb button:hover { background: rgba(255,255,255,.25); }
+  .lb .x { top: 12px; inset-inline-end: 14px; }
+  .lb .prev, .lb .next { top: 50%; transform: translateY(-50%); }
+  .lb .prev { left: 12px; } .lb .next { right: 12px; }
+  .lb .open-full { position: absolute; top: 22px; inset-inline-start: 18px; color: #b8c4d6; font-size: 14px; }
+  body.locked { overflow: hidden; }
+
+  .accent { background: #FF8F00 !important; color: #fff !important; border: 0 !important; }
+  .wins { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); }
+  @media (max-width: 860px) { .wins { grid-template-columns: 1fr; } .hero-grid { grid-template-columns: 1fr; } h1 { font-size: 34px; } .links { display: none; } .gallery { grid-template-columns: 1fr; }
+                              .lb { padding: 56px 8px 16px; } .lb .prev, .lb .next { top: auto; bottom: 14px; transform: none; } }
+</style>
+</head>
+<body>
+<nav class="bar">
+  <div class="wrap">
+    <img src="icon.png" alt="">
+    <b data-t="brand">Quantum Pet Shop</b>
+    <div class="links">
+      <a href="#features" data-t="nav_features">Features</a>
+      <a href="#screens" data-t="nav_screens">Screens</a>
+      <a href="#download" data-t="nav_download">Download</a>
+      <a href="#faq" data-t="nav_faq">FAQ</a>
+      <a href="#quantum-billing" data-t="nav_qb">Quantum Billing</a>
+    </div>
+    <button class="lang" id="lang" lang="ar">العربية</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill" data-t="pill">Free · Android and Windows · Arabic and English</span>
+      <h1 data-t="h1">Run your pet shop, grooming salon, clinic and pet hotel from one app, even offline</h1>
+      <p class="lead" data-t="lead"></p>
+      <div class="btns">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.quantumbilling.petshop" data-t="btn_play">Get it on Google Play</a>
+        <a class="btn ghost" href="https://github.com/codejq/pet-shop/releases/latest/download/quantum-pet-shop-setup.exe" data-t="btn_win">Download for Windows</a>
+        <a class="btn ghost" href="https://github.com/codejq/pet-shop" data-t="btn_src">Source code</a>
+      </div>
+      <ul class="facts">
+        <li data-t="fact1">Works with no internet</li>
+        <li data-t="fact2">Microchip, passports and certificates</li>
+        <li data-t="fact3">ZATCA Phase 1 and 2</li>
+      </ul>
+    </div>
+    <div id="hero-shot" class="phones" style="max-width:300px;margin:0 auto"></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2 data-t="feat_h"></h2>
+    <p class="sub" data-t="feat_sub"></p>
+    <div class="features" id="features-list"></div>
+  </div>
+</section>
+
+<section id="screens" class="alt">
+  <div class="wrap">
+    <h2 data-t="phone_h"></h2>
+    <p class="sub" data-t="phone_sub"></p>
+    <div class="tabs" data-for="mobile"><button data-l="en">English</button><button data-l="ar">العربية</button></div>
+    <div class="phones" id="mobile"></div>
+  </div>
+</section>
+
+<section id="windows">
+  <div class="wrap">
+    <h2 data-t="win_h"></h2>
+    <p class="sub" data-t="win_sub"></p>
+    <div class="gallery wins" id="wins"></div>
+  </div>
+</section>
+
+<section id="start" class="alt">
+  <div class="wrap">
+    <h2 data-t="start_h"></h2>
+    <ol class="steps">
+      <li data-t="start_1"></li>
+      <li data-t="start_2"></li>
+      <li data-t="start_3"></li>
+      <li data-t="start_4"></li>
+    </ol>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <h2 data-t="dl_h">Download</h2>
+    <p class="sub" data-t="dl_sub"></p>
+    <div class="dl">
+      <a href="https://play.google.com/store/apps/details?id=com.quantumbilling.petshop"><b data-t="dl_play">Google Play</b><span data-t="dl_play_d"></span></a>
+      <a href="https://github.com/codejq/pet-shop/releases/latest/download/quantum-pet-shop-setup.exe"><b data-t="dl_setup">Windows installer</b><span data-t="dl_setup_d"></span></a>
+      <a href="https://github.com/codejq/pet-shop/releases/latest/download/quantum-pet-shop-windows.zip"><b data-t="dl_zip">Windows, no install</b><span data-t="dl_zip_d"></span></a>
+      <a href="https://github.com/codejq/pet-shop/releases"><b data-t="dl_all">All versions</b><span data-t="dl_all_d"></span></a>
+    </div>
+    <p class="note" data-t="dl_note"></p>
+  </div>
+</section>
+
+<section id="faq" class="alt">
+  <div class="wrap">
+    <h2 data-t="faq_h"></h2>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<section id="quantum-billing" class="qb">
+  <div class="wrap">
+    <div>
+      <span class="tag" data-t="qb_tag"></span>
+      <h2 data-t="qb_h"></h2>
+      <p class="sub" data-t="qb_sub"></p>
+      <div class="btns">
+        <a class="btn" data-href="qb" href="https://www.quantum-billing.com/en" data-t="qb_btn"></a>
+      </div>
+    </div>
+    <ul>
+      <li data-t="qb_1"></li>
+      <li data-t="qb_2"></li>
+      <li data-t="qb_3"></li>
+      <li data-t="qb_4"></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><span data-t="foot1"></span><br><span data-t="foot2"></span></div>
+    <div><a href="privacy.html" data-t="foot_privacy">Privacy policy</a> · <a href="https://github.com/codejq/pet-shop" data-t="btn_src">Source code</a> · <a href="mailto:mali@qb-solutions.us">mali@qb-solutions.us</a></div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <a class="open-full" id="lb-full" target="_blank" rel="noopener" data-t="lb_full">Open full size</a>
+  <button class="x" id="lb-x" aria-label="Close">✕</button>
+  <button class="prev" id="lb-prev" aria-label="Previous">‹</button>
+  <img id="lb-img" alt="">
+  <div class="cap"><span id="lb-cap"></span><span class="count" id="lb-count"></span></div>
+  <button class="next" id="lb-next" aria-label="Next">›</button>
+</div>
+
+<script>
+const T = {
+  brand: ['Quantum Pet Shop', 'كوانتم لمتاجر الحيوانات الأليفة'],
+  nav_features: ['Features', 'المزايا'], nav_screens: ['Screens', 'الشاشات'], nav_download: ['Download', 'التحميل'], nav_faq: ['FAQ', 'أسئلة شائعة'], nav_qb: ['Quantum Billing', 'كوانتم بيلنج'],
+  pill: ['Free · Android and Windows · Arabic and English', 'مجاني · أندرويد وويندوز · عربي وإنجليزي'],
+  h1: ['Run your pet shop, grooming salon, clinic and pet hotel from one app, even offline', 'أدِر متجر الحيوانات والتجميل والعيادة والإيواء من تطبيق واحد، حتى بدون إنترنت'],
+  lead: ['Keep a file for every pet with its photo, microchip, passport and vaccines. Check pets in for grooming or a vet visit, board them in your kennels with a daily log, issue health, travel and ownership certificates, and sell food and accessories at the counter. Owners get WhatsApp, SMS or email updates and reminders.',
+         'احتفظ بملف لكل حيوان بصورته وشريحته الإلكترونية وجوازه وتطعيماته. استلم الحيوانات للتجميل أو الكشف البيطري، وآوِها في غرفك مع سجل يومي، وأصدر الشهادات الصحية وشهادات السفر ونقل الملكية، وبِع الطعام والإكسسوارات على الكاونتر. ويصل المالكين تحديثات وتذكيرات عبر واتساب أو الرسائل النصية أو البريد.'],
+  btn_play: ['Get it on Google Play', 'حمّله من Google Play'], btn_win: ['Download for Windows', 'تحميل لويندوز'], btn_src: ['Source code', 'الشيفرة المصدرية'],
+  fact1: ['Works with no internet', 'يعمل بدون إنترنت'], fact2: ['Microchip, passports and certificates', 'شرائح وجوازات وشهادات'], fact3: ['ZATCA Phase 1 and 2', 'زاتكا المرحلة الأولى والثانية'],
+  feat_h: ['Everything a pet business needs, in one app', 'كل ما يحتاجه نشاط الحيوانات الأليفة في تطبيق واحد'],
+  feat_sub: ['Your data stays on your own devices. Nothing is sent anywhere unless you choose to: a message to an owner, a shared invoice or certificate, a backup, ZATCA reporting or an update check on Windows.',
+             'بياناتك تبقى على أجهزتك. لا يُرسل شيء إلا عندما تختار أنت: رسالة لمالك الحيوان، أو فاتورة أو شهادة تشاركها، أو نسخة احتياطية، أو الربط مع زاتكا، أو البحث عن تحديث في ويندوز.'],
+  phone_h: ['See it on the phone', 'شاهده على الجوال'],
+  phone_sub: ['A demo pet shop in English or Arabic. Click a picture to enlarge it.', 'متجر تجريبي بالعربية أو الإنجليزية. اضغط على أي صورة لتكبيرها.'],
+  win_h: ['And on Windows', 'وعلى ويندوز'],
+  win_sub: ['The same app on a PC at the counter, with a wider layout. One PC can also serve the shop\'s tablets and phones on the Wi-Fi.', 'التطبيق نفسه على كمبيوتر الكاونتر بتصميم أعرض. ويمكن لكمبيوتر واحد أن يخدم الأجهزة اللوحية والجوالات في المتجر عبر الواي فاي.'],
+  start_h: ['Ready in a minute', 'جاهز خلال دقيقة'],
+  start_1: ['Install from Google Play, or run the Windows installer (no admin rights needed).', 'ثبّته من Google Play، أو شغّل مثبّت ويندوز (لا يحتاج صلاحيات المسؤول).'],
+  start_2: ['Enter the shop\'s name and yours, or choose <b>several staff</b> for groomers, vets and keepers.', 'اكتب اسم المتجر واسمك، أو اختر <b>عدة موظفين</b> للمصففين والأطباء ومشرفي الإيواء.'],
+  start_3: ['Keep the <b>sample price list</b> on to start with food, accessories, grooming, vet and boarding services and kennels already set up.', 'أبقِ <b>قائمة الأسعار التجريبية</b> مفعّلة لتبدأ بالطعام والإكسسوارات وخدمات التجميل والعيادة والإيواء والغرف جاهزة.'],
+  start_4: ['Add your first pet and check it in. On the other devices, choose <b>Connect to the shop server</b> and scan the code on the PC.', 'أضف أول حيوان واستلمه. وعلى الأجهزة الأخرى اختر <b>الاتصال بخادم المتجر</b> وامسح الرمز الظاهر على الكمبيوتر.'],
+  dl_h: ['Download', 'التحميل'], dl_sub: ['Free to use, including for a working shop.', 'مجاني للاستخدام، حتى في متجر يعمل فعلاً.'],
+  dl_play: ['Google Play', 'Google Play'], dl_play_d: ['For Android phones and tablets. Updates come through the Play Store.', 'لجوالات وأجهزة أندرويد اللوحية. تصل التحديثات عبر المتجر.'],
+  dl_setup: ['Windows installer', 'مثبّت ويندوز'], dl_setup_d: ['Installs for the current user. Upgrades keep your data, and the app offers new versions itself.', 'يُثبَّت للمستخدم الحالي. التحديثات تحافظ على بياناتك، والتطبيق يعرض الإصدارات الجديدة بنفسه.'],
+  dl_zip: ['Windows, no install', 'ويندوز بدون تثبيت'], dl_zip_d: ['Unzip and run pet_shop_manager.exe.', 'فك الضغط وشغّل pet_shop_manager.exe.'],
+  dl_all: ['All versions', 'كل الإصدارات'], dl_all_d: ['Earlier releases and what changed in each one.', 'الإصدارات السابقة وما تغيّر في كل منها.'],
+  dl_note: ['Need branches, accounting and more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>, from the same team.',
+            'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a> من نفس الفريق.'],
+  faq_h: ['Questions and answers', 'أسئلة وأجوبة'],
+  qb_tag: ['From the same team', 'من نفس الفريق'],
+  qb_h: ['Opening more branches? Try Quantum Billing', 'تفتح فروعاً أكثر؟ جرّب كوانتم بيلنج'],
+  qb_sub: ['Quantum Pet Shop is made for one shop. When you need branches, full accounting, more users and more reports, Quantum Billing is the complete system from the team behind this app.', 'كوانتم لمتاجر الحيوانات الأليفة مصمم لمتجر واحد. عندما تحتاج فروعاً ومحاسبة كاملة ومستخدمين وتقارير أكثر، فإن كوانتم بيلنج هو النظام المتكامل من الفريق نفسه.'],
+  qb_btn: ['Visit Quantum Billing', 'زر موقع كوانتم بيلنج'],
+  qb_1: ['Branches<small>Several shops and clinics in one system</small>', 'الفروع<small>عدة متاجر وعيادات في نظام واحد</small>'],
+  qb_2: ['Full accounting<small>Accounts, journals and financial statements</small>', 'محاسبة كاملة<small>حسابات وقيود وقوائم مالية</small>'],
+  qb_3: ['More users<small>Each employee with their own login and rights</small>', 'مستخدمون أكثر<small>لكل موظف دخوله وصلاحياته</small>'],
+  qb_4: ['More reports<small>For managers, accountants and owners</small>', 'تقارير أكثر<small>للمديرين والمحاسبين والملاك</small>'],
+  foot1: ['Quantum Pet Shop, by Quantum Billing, LLC.', 'كوانتم لمتاجر الحيوانات الأليفة، من Quantum Billing, LLC.'],
+  foot2: ['Need branches, accounting or more users? See <a href="https://www.quantum-billing.com/en">Quantum Billing</a>.',
+          'تحتاج فروعاً ومحاسبة ومستخدمين أكثر؟ اطّلع على <a href="https://www.quantum-billing.com/ar/">كوانتم بيلنج</a>.'],
+  foot_privacy: ['Privacy policy', 'سياسة الخصوصية'], lb_full: ['Open full size', 'فتح بالحجم الكامل'],
+};
+const FEATURES = [
+  ['#00796B', 'Pet files and identification', 'Every pet with its photo, species, breed, sex, birthday and age in human years, colour and markings, microchip with its country or maker, tag, tattoo, registration, allergies, diet, behaviour and own vet. Scan a chip or tag to open the file.',
+   'ملفات الحيوانات والتعريف', 'لكل حيوان صورته ونوعه وسلالته وجنسه وتاريخ ميلاده وعمره بعمر الإنسان ولونه وعلاماته، والشريحة الإلكترونية مع دولتها أو الشركة المصنّعة، والبطاقة والوشم ورقم التسجيل والحساسية والنظام الغذائي والسلوك والطبيب المعتاد. امسح الشريحة أو البطاقة لفتح الملف.'],
+  ['#5E35B1', 'Passports and ID cards', 'Print a pet passport with owner, marking, rabies and other vaccinations, parasite treatments and examinations, numbered PP-year-00001, and a card-size pet ID with photo, chip, QR and the owner\'s phone.',
+   'جوازات السفر وبطاقات الهوية', 'اطبع جواز سفر للحيوان بالمالك والتعريف وتطعيم السعار والتطعيمات الأخرى وعلاجات الطفيليات والفحوص برقم متسلسل، وبطاقة هوية بحجم البطاقة مع الصورة والشريحة ورمز QR وهاتف المالك.'],
+  ['#8E24AA', 'Vaccinations and reminders', 'Record vaccines, deworming and flea treatments with batch, maker and vet, see what is due this week, and remind owners by WhatsApp, SMS or email.',
+   'التطعيمات والتذكيرات', 'سجّل التطعيمات وعلاجات الديدان والبراغيث مع رقم التشغيلة والشركة والطبيب، واعرف المستحق هذا الأسبوع، وذكّر المالكين عبر واتساب أو الرسائل النصية أو البريد.'],
+  ['#00897B', 'Grooming', 'Check a pet in with its weight and a health check of coat, skin, fleas, ears, eyes, teeth and nails, follow it from checked in to ready for pick-up, and set the next grooming at hand-over.',
+   'التجميل', 'استلم الحيوان مع وزنه وفحص صحي للفرو والجلد والبراغيث والأذنين والعينين والأسنان والأظافر، وتابعه من الاستلام حتى جاهزيته للتسليم، وحدّد موعد التجميل التالي عند التسليم.'],
+  ['#1E88E5', 'Vet visits and prescriptions', 'Vital signs, findings and treatment, medicines with dose, frequency, duration and route on a printed prescription, a re-check date and free follow-up visits.',
+   'الزيارات البيطرية والوصفات', 'العلامات الحيوية والملاحظات والعلاج، والأدوية بالجرعة والتكرار والمدة وطريقة الإعطاء على وصفة مطبوعة، وموعد مراجعة وزيارات متابعة مجانية.'],
+  ['#6D4C41', 'Boarding and pet hotel', 'Kennels by kind and size with a nightly rate, bookings with a clash check, vaccines checked at check-in, feeding, medicine and belongings, a daily log of meals, walks and play, deposits and check-out to the invoice.',
+   'الإيواء وفندق الحيوانات', 'غرف حسب النوع والحجم بسعر لليلة، وحجوزات مع منع التعارض، والتحقق من التطعيمات عند الاستلام، والتغذية والأدوية والأغراض، وسجل يومي للوجبات والنزهات واللعب، والعربون والمغادرة إلى الفاتورة.'],
+  ['#C69214', 'Certificates', 'Health, travel, vaccination, microchip, ownership transfer, adoption, boarding and training certificates, numbered, with the vet\'s licence, QR code and signatures. An ownership certificate moves the pet to its new owner.',
+   'الشهادات', 'شهادات صحية وسفر وتطعيم وشريحة إلكترونية ونقل ملكية وتبنٍّ وإيواء وتدريب، مرقّمة مع ترخيص الطبيب ورمز QR والتوقيعات. وشهادة نقل الملكية تنقل الحيوان إلى مالكه الجديد.'],
+  ['#25A85A', 'WhatsApp, SMS and email', 'Twelve message templates in your own words: checked in, estimate, ready, thank you, bookings, vaccines due, visits due, pet birthdays and boarding updates. Every message sent is kept on the customer\'s file.',
+   'واتساب والرسائل النصية والبريد', 'اثنا عشر قالب رسالة بصياغتك: الاستلام والتسعيرة والجاهزية والشكر والحجوزات والتطعيمات المستحقة والزيارات المستحقة وأعياد ميلاد الحيوانات وتحديثات الإيواء. وتُحفظ كل رسالة مرسلة في ملف العميل.'],
+  ['#FB8C00', 'Point of sale and stock', 'Sell food, accessories, medicines and animals with barcodes, expiry dates and a health guarantee, receipts on 80 or 58 mm rolls and A4 invoices, prepaid credit and the cash drawer.',
+   'نقطة البيع والمخزون', 'بِع الطعام والإكسسوارات والأدوية والحيوانات بالباركود وتاريخ الانتهاء والضمان الصحي، مع إيصالات 80 أو 58 مم وفواتير A4 والرصيد المدفوع مقدماً ودرج النقود.'],
+  ['#EF6C00', 'Bookings and pet taxi', 'Book grooming, vet visits, boarding, daycare and training by time and staff member, and pet taxi pick-ups and drop-offs with the address on the map.',
+   'الحجوزات ونقل الحيوانات', 'احجز مواعيد التجميل والكشف والإيواء والرعاية النهارية والتدريب حسب الوقت والموظف، ونقل الحيوانات من المنزل وإليه مع العنوان على الخريطة.'],
+  ['#455A64', 'Staff and roles', 'Reception, groomers, vets with their licence, vet technicians, kennel keepers, trainers, cashiers and drivers, each with their hours, salary, commission and the work they did.',
+   'الموظفون والأدوار', 'الاستقبال والمصففون والأطباء بتراخيصهم والفنيون البيطريون ومشرفو الإيواء والمدربون والكاشيرات والسائقون، لكل منهم ساعات عمله وراتبه وعمولته وأعماله.'],
+  ['#0B3B36', 'Shop server for several devices', 'One Windows PC shares the shop\'s database with the counter, the grooming tables, the clinic and the staff\'s phones on the local network. Devices pair by scanning a code.',
+   'خادم المتجر لعدة أجهزة', 'كمبيوتر ويندوز واحد يشارك قاعدة بيانات المتجر مع الكاونتر وطاولات التجميل والعيادة وجوالات الموظفين على الشبكة المحلية. تُقرن الأجهزة بمسح رمز.'],
+  ['#1565C0', 'ZATCA e-invoicing', 'Tax invoices with the QR code, Phase 2 (Fatoora) signing and reporting, and a credit note when a signed invoice is voided.',
+   'الفوترة الإلكترونية (زاتكا)', 'فواتير ضريبية برمز QR، والمرحلة الثانية (فاتورة) بالتوقيع والإرسال، وإشعار دائن عند إلغاء فاتورة موقّعة.'],
+  ['#00796B', 'Reports', 'Service orders, sales mix, staff work, pets, boarding occupancy, vaccinations, animals sold, bookings, customers, sales, profit, tax, expenses, purchases, balances and stock, with PDF export.',
+   'التقارير', 'أوامر الخدمة ومزيج المبيعات وأعمال الموظفين والحيوانات ونسبة إشغال الإيواء والتطعيمات والحيوانات المباعة والحجوزات والعملاء والمبيعات والأرباح والضريبة والمصروفات والمشتريات والأرصدة والمخزون، مع التصدير إلى PDF.'],
+];
+const FAQ = [
+  ['Is it really free?', 'Yes. You can use Quantum Pet Shop for free, including to run a working shop, clinic or pet hotel. The licence (PolyForm Shield) only forbids selling it or using its code to build a competing product.',
+   'هل هو مجاني فعلاً؟', 'نعم. يمكنك استخدام كوانتم لمتاجر الحيوانات الأليفة مجاناً، حتى لإدارة متجر أو عيادة أو فندق حيوانات يعمل فعلاً. الرخصة (PolyForm Shield) تمنع فقط بيعه أو استخدام شيفرته لمنتج منافس.'],
+  ['Where are my pets and customers kept?', 'Only in a database on your own device, or on the shop\'s PC when the other devices connect to it. We never receive them. Make regular backups from Settings.',
+   'أين تُحفظ بيانات الحيوانات والعملاء؟', 'في قاعدة بيانات على جهازك فقط، أو على كمبيوتر المتجر عندما تتصل به الأجهزة الأخرى، ولا تصلنا أبداً. خذ نسخة احتياطية بانتظام من الإعدادات.'],
+  ['Can I scan a microchip?', 'Type the 15 digits or scan the barcode printed on the chip\'s sticker or the pet\'s ID card with the camera. The app shows the chip\'s country or maker and opens the pet\'s file. A separate RFID reader that types like a keyboard works too.',
+   'هل يمكنني قراءة الشريحة الإلكترونية؟', 'اكتب الأرقام الخمسة عشر أو امسح الباركود المطبوع على ملصق الشريحة أو بطاقة هوية الحيوان بالكاميرا، فيعرض التطبيق دولة الشريحة أو الشركة المصنّعة ويفتح ملف الحيوان. ويعمل أيضاً قارئ RFID منفصل يكتب مثل لوحة المفاتيح.'],
+  ['Are the passports and certificates official?', 'They are printed by your clinic and signed and stamped by your veterinarian, with numbers and QR codes. Whether a country or airline accepts them depends on its own rules, so check the destination\'s requirements before a pet travels.',
+   'هل الجوازات والشهادات رسمية؟', 'تُطبع من عيادتك ويوقّعها ويختمها طبيبك البيطري، مع أرقام ورموز QR. أما قبولها لدى دولة أو شركة طيران فيعتمد على أنظمتها، لذا تحقق من متطلبات الوجهة قبل سفر الحيوان.'],
+  ['How do several devices work together?', 'Turn on the shop server on the Windows PC in Settings › Shop server. On each phone or tablet on the same Wi-Fi, choose Connect to the shop server and scan the code shown on the PC. Every device then sees the same pets, orders and stays.',
+   'كيف تعمل عدة أجهزة معاً؟', 'شغّل خادم المتجر على كمبيوتر ويندوز من الإعدادات › خادم المتجر. وعلى كل جوال أو جهاز لوحي على نفس الواي فاي اختر الاتصال بخادم المتجر وامسح الرمز الظاهر على الكمبيوتر، فترى كل الأجهزة الحيوانات والطلبات والإقامات نفسها.'],
+  ['How are messages sent?', 'WhatsApp opens with the message ready for you to send. SMS uses your phone\'s messages app and email your mail app, or the shop\'s own email account set up in Settings. Nothing is sent without you.',
+   'كيف تُرسل الرسائل؟', 'يفتح واتساب والرسالة جاهزة لترسلها أنت. وتستخدم الرسائل النصية تطبيق الرسائل في جوالك، والبريد تطبيق البريد أو حساب بريد المتجر المضبوط في الإعدادات. لا يُرسل شيء بدونك.'],
+  ['Does it need the internet?', 'No. Everything works offline. The internet is used only when you choose to: sending an invoice to ZATCA, a message, or checking for a Windows update. The shop server uses only the shop\'s own network.',
+   'هل يحتاج إلى إنترنت؟', 'لا. كل شيء يعمل دون إنترنت. يُستخدم الإنترنت فقط عندما تختار: إرسال فاتورة إلى زاتكا، أو رسالة، أو البحث عن تحديث في ويندوز. وخادم المتجر يستخدم شبكة المتجر فقط.'],
+  ['Is it ready for ZATCA in Saudi Arabia?', 'Yes. It prints tax invoices with the QR code (Phase 1) and can connect to Fatoora with an OTP to sign and report each invoice (Phase 2).',
+   'هل هو جاهز لزاتكا في السعودية؟', 'نعم. يطبع فواتير ضريبية برمز QR (المرحلة الأولى)، ويمكن ربطه بمنصة فاتورة برمز التحقق لتوقيع كل فاتورة وإرسالها (المرحلة الثانية).'],
+];
+const SHOTS = [
+  ['home', 'Home: today at a glance', 'الرئيسية: اليوم في لمحة'],
+  ['pet', 'A pet\'s file and ID', 'ملف الحيوان وتعريفه'],
+  ['boarding', 'Pets boarding now', 'الحيوانات في الإيواء'],
+  ['grooming', 'Grooming orders', 'طلبات التجميل'],
+  ['vet_visit', 'A vet visit', 'زيارة بيطرية'],
+  ['certificate', 'A travel certificate', 'شهادة سفر'],
+  ['reminders', 'Reminders to send', 'التذكيرات'],
+  ['pos', 'Shop sale', 'البيع المباشر'],
+  ['schedule', 'Bookings', 'الحجوزات'],
+  ['kennels', 'Kennels', 'غرف الإيواء'],
+  ['stay', 'A stay and its daily log', 'إقامة وسجلها اليومي'],
+  ['pets', 'Pets', 'الحيوانات'],
+  ['price_list', 'Products and services', 'المنتجات والخدمات'],
+  ['reports', 'Reports', 'التقارير'],
+];
+const WINS = ['home', 'kennels', 'pet', 'vet_visit', 'certificate', 'pos'];
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const shot = (dir, f, c) => el('figure', {},
+  el('a', { href: dir + f + '.png', className: 'zoom', title: c }, el('img', { src: 'screenshots/small/' + f + '.jpg', alt: c, loading: 'lazy' })),
+  el('figcaption', { dir: 'auto' }, c));
+
+let lang = 'en';
+function setTab(l) {
+  document.querySelectorAll('.tabs[data-for=mobile] button').forEach(b => b.classList.toggle('on', b.dataset.l === l));
+  document.getElementById('mobile').replaceChildren(...SHOTS.filter(s => AVAIL.includes(l + '-' + s[0]))
+    .map(s => shot('screenshots/', l + '-' + s[0], s[l === 'ar' ? 2 : 1])));
+}
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setTab(b.dataset.l); });
+
+function setLang(l, remember) {
+  lang = l; const ar = l === 'ar', i = ar ? 1 : 0;
+  document.documentElement.lang = l; document.documentElement.dir = ar ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = T[e.dataset.t]; if (v) e.innerHTML = v[i]; });
+  document.querySelectorAll('[data-href=qb]').forEach(a => { a.href = ar ? 'https://www.quantum-billing.com/ar/' : 'https://www.quantum-billing.com/en'; });
+  const btn = document.getElementById('lang');
+  btn.textContent = ar ? 'English' : 'العربية'; btn.lang = ar ? 'en' : 'ar';
+  document.title = ar ? 'كوانتم لمتاجر الحيوانات الأليفة: برنامج مجاني للمتاجر والتجميل والعيادات والإيواء يعمل بدون إنترنت' : 'Quantum Pet Shop: free pet shop, grooming, vet and boarding software that works offline';
+  document.getElementById('features-list').replaceChildren(...FEATURES.map(f =>
+    el('div', { className: 'feature' }, el('i', { style: 'background:' + f[0] }), el('h3', { textContent: f[ar ? 3 : 1] }), el('p', { textContent: f[ar ? 4 : 2] }))));
+  document.getElementById('faq-list').replaceChildren(...FAQ.map(q =>
+    el('details', {}, el('summary', { textContent: q[ar ? 2 : 0] }), el('p', { textContent: q[ar ? 3 : 1] }))));
+  document.getElementById('hero-shot').replaceChildren(AVAIL.includes(l + '-home') ? shot('screenshots/', l + '-home', ar ? 'الرئيسية' : 'Home') : el('img', { src: 'icon.png', alt: '', className: 'hero-shot' }));
+  document.getElementById('screens').hidden = !AVAIL.some(a => a.startsWith(l + '-'));
+  const wins = WINS.filter(w => AVAIL.includes(l + '-win-' + w));
+  document.getElementById('windows').hidden = wins.length === 0;
+  document.getElementById('wins').replaceChildren(...wins.map(w => {
+    const s = SHOTS.find(x => x[0] === w);
+    return shot('screenshots/', l + '-win-' + w, s ? s[ar ? 2 : 1] : w);
+  }));
+  setTab(l);
+  if (remember) { try { localStorage.setItem('qps_lang', l); } catch (e) {} history.replaceState(null, '', '?lang=' + l + location.hash); }
+}
+document.getElementById('lang').addEventListener('click', () => setLang(lang === 'ar' ? 'en' : 'ar', true));
+
+// Image viewer: any a.zoom opens here; arrows move within the same gallery.
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img');
+let items = [], at = 0, lastFocus = null;
+function render() {
+  const a = items[at]; lbImg.classList.remove('ready');
+  lbImg.src = a.href; lbImg.alt = a.title;
+  document.getElementById('lb-cap').textContent = a.title;
+  document.getElementById('lb-count').textContent = items.length > 1 ? `${at + 1} / ${items.length}` : '';
+  document.getElementById('lb-full').href = a.href;
+  const many = items.length > 1;
+  document.getElementById('lb-prev').hidden = document.getElementById('lb-next').hidden = !many;
+  // Load the neighbours early so the arrows feel instant.
+  if (many) [1, -1].forEach(d => { new Image().src = items[(at + d + items.length) % items.length].href; });
+}
+lbImg.addEventListener('load', () => lbImg.classList.add('ready'));
+function openLb(a) {
+  const group = a.closest('.gallery, .phones') || a.parentElement;
+  items = [...group.querySelectorAll('a.zoom')]; at = items.indexOf(a);
+  lastFocus = document.activeElement; lb.classList.add('open'); document.body.classList.add('locked');
+  render(); document.getElementById('lb-x').focus();
+}
+function closeLb() { lb.classList.remove('open'); document.body.classList.remove('locked'); lbImg.removeAttribute('src'); if (lastFocus) lastFocus.focus(); }
+const step = d => { at = (at + d + items.length) % items.length; render(); };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (a && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); openLb(a); }
+});
+document.getElementById('lb-x').onclick = closeLb;
+// Left/right follow the screen in both languages: "next" is always the right arrow.
+document.getElementById('lb-prev').onclick = () => step(-1);
+document.getElementById('lb-next').onclick = () => step(1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLb();
+  else if (e.key === 'ArrowRight') step(1);
+  else if (e.key === 'ArrowLeft') step(-1);
+});
+let sx = null;
+lb.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', e => {
+  if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1);
+});
+
+
+const AVAIL = ["ar-boarding", "ar-certificate", "ar-grooming", "ar-home", "ar-kennels", "ar-pet", "ar-pets", "ar-pos", "ar-price_list", "ar-reminders", "ar-reports", "ar-schedule", "ar-stay", "ar-vet_visit", "ar-win-boarding", "ar-win-certificate", "ar-win-grooming", "ar-win-home", "ar-win-kennels", "ar-win-pet", "ar-win-pets", "ar-win-pos", "ar-win-price_list", "ar-win-reminders", "ar-win-reports", "ar-win-schedule", "ar-win-stay", "ar-win-vet_visit", "en-boarding", "en-certificate", "en-grooming", "en-home", "en-kennels", "en-pet", "en-pets", "en-pos", "en-price_list", "en-reminders", "en-reports", "en-schedule", "en-stay", "en-vet_visit", "en-win-boarding", "en-win-certificate", "en-win-grooming", "en-win-home", "en-win-kennels", "en-win-pet", "en-win-pets", "en-win-pos", "en-win-price_list", "en-win-reminders", "en-win-reports", "en-win-schedule", "en-win-stay", "en-win-vet_visit"];
+{
+  const q = new URLSearchParams(location.search).get('lang');
+  let saved = null; try { saved = localStorage.getItem('qps_lang'); } catch (e) {}
+  const nav = (navigator.language || '').startsWith('ar') ? 'ar' : 'en';
+  setLang(q === 'ar' || q === 'en' ? q : (saved || nav), false);
+}
+</script>
+</body>
+</html>

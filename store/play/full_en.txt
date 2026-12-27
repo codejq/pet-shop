@@ -1,0 +1,53 @@
+Quantum Pet Shop is free management software for pet shops, grooming salons, vet clinics and pet hotels. It works fully offline: pets, customers, orders and the price list stay in a database on your phone, tablet or PC, and one shop PC can serve all your devices on the Wi-Fi. Arabic and English, for the screens and for every printout.
+
+PET FILES AND IDENTIFICATION
+• Photo, species, breed, sex, birthday and age in human years, colour and markings
+• Microchip with its country or maker code, tag, tattoo and registration number
+• Allergies shown in red wherever the pet appears, diet, behaviour and own vet
+• Scan a chip, tag or ID card to open the file
+
+PASSPORTS, ID CARDS AND CERTIFICATES
+• Pet passport with owner, marking, rabies and other vaccines, parasite treatments and examinations
+• Card-size pet ID with photo, chip, QR code and the owner's phone
+• Health, travel, vaccination, microchip, ownership, adoption, boarding and training certificates, numbered, with the vet's licence and QR code
+• An ownership certificate moves the pet to its new owner
+
+VACCINATIONS AND REMINDERS
+• Vaccines, deworming and flea treatments with batch, maker and vet
+• What is due this week, visits due, pet birthdays and pets leaving boarding
+• Remind owners by WhatsApp, SMS or email in your own words
+
+GROOMING AND VET VISITS
+• Check a pet in with its weight and a health check of coat, skin, fleas, ears, eyes, teeth and nails
+• From checked in to ready for pick-up, with the groomer or vet and the ready time
+• Vital signs, findings, treatment and printed prescriptions
+• Re-check dates and free follow-up visits
+
+BOARDING AND PET HOTEL
+• Kennels by kind and size with a nightly rate, and a grid of who is where
+• Bookings with a clash check, vaccines checked at check-in
+• Feeding, medicine, belongings and emergency contact on a printed care card
+• A daily log of meals, walks, play and medicine, sent to the owner as an update
+• Deposits, extending a stay, moving kennels and check-out to the invoice
+
+POINT OF SALE AND STOCK
+• Food, accessories, medicines and animals with barcodes, expiry dates and a health guarantee
+• 80 mm or 58 mm thermal receipts, A4 tax invoices and pet tags
+• Prepaid credit, part payments and the cash drawer
+
+BOOKINGS
+• Grooming, vet visits, boarding, daycare and training by time and staff member
+• Pet taxi pick-ups and drop-offs with the address on the map
+
+SEVERAL DEVICES
+• Turn on the shop server on the Windows PC
+• The counter, grooming tables, clinic and staff phones connect by scanning a code
+
+STAFF AND REPORTS
+• Reception, groomers, vets, vet technicians, kennel keepers, trainers, cashiers and drivers
+• Reports on orders, sales mix, staff work, pets, boarding occupancy, vaccinations, animals sold, tax and stock, with PDF export
+
+ZATCA
+• Tax invoices with the QR code (Phase 1) and Fatoora signing and reporting (Phase 2)
+
+Your data is yours: nothing is sent anywhere unless you choose to.
