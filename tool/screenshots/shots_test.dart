@@ -39,6 +39,7 @@ void main() {
 
   setUpAll(() async {
     await initializeDateFormatting();
+    // ignore: invalid_use_of_visible_for_testing_member
     PackageInfo.setMockInitialValues(
         appName: 'Quantum Pet Shop',
         packageName: 'pet_shop_manager',
